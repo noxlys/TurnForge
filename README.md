@@ -156,3 +156,9 @@ The gate verifies the packaged application, HTTP model adapter, actual MCP stdio
 This release targets a single trusted service process. Session transitions share a process lock and snapshots contain the complete history. Use one process per data directory; replicas, distributed leases, authentication, tenant isolation, history retention and pagination require additional implementation. Place access control in front of any nonlocal deployment. Stdio MCP executes on the service host. Live CubeSandbox and real-provider access need deployment-specific validation. The core supports text and one function call per model response; parallel model calls, subagents, semantic memory and provider-native streaming are not implemented.
 
 MIT licensed. Maven wrapper scripts retain their Apache-2.0 license; see [third-party notices](THIRD_PARTY_NOTICES.md).
+
+## SAST Tools
+
+[PVS-Studio](https://pvs-studio.com/en/pvs-studio/?utm_source=website&utm_medium=github&utm_campaign=open_source) - static code analyzer for Enterprise (C, C++, C#, Go, and Java) and Web (JS and TS) development.
+
+Error monitoring: [BugSnag](https://www.bugsnag.com)
