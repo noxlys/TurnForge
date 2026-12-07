@@ -12,6 +12,21 @@ paths:
       responses:
         '200':
           description: Healthy
+  /search:
+    get:
+      operationId: searchDocumentation
+      summary: Documentation search page
+      description: >
+        HTML page that filters documented capabilities in the browser.
+        The search box shows the Search by Algolia logo required by the
+        Algolia for Open Source plan. This endpoint does not query Algolia.
+      responses:
+        '200':
+          description: Search page
+          content:
+            text/html:
+              schema:
+                type: string
   /v1/agents/sessions:
     post:
       operationId: createSession

@@ -43,6 +43,26 @@ class AgentsHttpIntegrationTest {
 
     @Test
     @Timeout(10)
+    void searchPageShowsAlgoliaAttribution() throws Exception {
+        HttpResponse<String> page = get("/search");
+        assertEquals(200, page.statusCode(), page.body());
+        String contentType = page.headers().firstValue("content-type").orElse("");
+        assertTrue(contentType.startsWith("text/html"), contentType);
+        String body = page.body();
+        assertTrue(body.contains("https://www.algolia.com/?utm_medium=AOS-referral"), body);
+        assertTrue(body.contains("aria-label=\"Search by Algolia\""), body);
+        assertTrue(body.contains("rel=\"noopener noreferrer\""), body);
+        assertTrue(body.contains("target=\"_blank\""), body);
+        assertTrue(body.contains("id=\"docs-query\""), body);
+        assertTrue(body.contains("fill=\"#003DFF\""), body);
+        assertTrue(body.contains("M534.4 9.1H528"), body);
+        assertFalse(body.contains("x-algolia-api-key"));
+        assertFalse(body.toLowerCase().contains("api-key"));
+        assertEquals(200, get("/healthz").statusCode());
+    }
+
+    @Test
+    @Timeout(10)
     void cubeRequestRequiresConfiguredProviderAndRejectsClientSandboxId() throws Exception {
         HttpResponse<String> unavailable = post("/v1/agents/sessions",
                 "{\"agent\":{\"name\":\"example\",\"model\":\"demo\"},"

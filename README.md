@@ -99,6 +99,8 @@ curl -N -H 'Accept: text/event-stream' -H 'Last-Event-ID: 3' \
 
 `idle` describes a session, not the outcome of its last turn. Inspect turn status (`completed`, `failed`, `cancelled`, or a nonterminal state). `GET /turns` and `/items` return all records; pagination is not implemented. Event sequence numbers are per session; `?after=N` takes precedence over `Last-Event-ID`. Consumers should deduplicate by `event_id`. Output-text deltas follow the supported Agents API-style envelope, but the model adapter itself is nonstreaming and emits text after a complete provider response.
 
+`GET /search` serves a documentation search page. The search box includes the Search by Algolia logo, linking to <https://www.algolia.com/?utm_medium=AOS-referral>, which is the attribution required by the Algolia for Open Source plan. Filtering happens in the browser and does not call Algolia.
+
 ## Register application tools
 
 Add a `Tool` bean; its bean name is its model-visible tool name. The default harness merges application, sandbox and MCP tools and rejects duplicate names at startup. Define metadata with `Tool.definition`, validate inputs/results, and explicitly opt into idempotent retry. A custom `Runner` owns its own catalog.
