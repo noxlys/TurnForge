@@ -162,3 +162,7 @@ MIT licensed. Maven wrapper scripts retain their Apache-2.0 license; see [third-
 [PVS-Studio](https://pvs-studio.com/en/pvs-studio/?utm_source=website&utm_medium=github&utm_campaign=open_source) - static code analyzer for Enterprise (C, C++, C#, Go, and Java) and Web (JS and TS) development.
 
 Error monitoring: [BugSnag](https://www.bugsnag.com)
+
+## Supported by
+
+[<img alt="Navicat" src="docs/images/Navicat_Landscape_1226x388.png" width="360">](https://www.navicat.com)
